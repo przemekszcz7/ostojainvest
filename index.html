@@ -343,6 +343,28 @@
       z-index: 1050;
     }
 
+    .mobile-menu-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 2.5rem;
+      color: var(--gold);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      line-height: 1;
+      transition: color var(--transition-fast);
+    }
+
+    .mobile-menu-close:hover {
+      color: var(--white);
+    }
+
     .mobile-menu.active {
       transform: translateY(0);
     }
@@ -1242,6 +1264,55 @@
         justify-content: center;
       }
     }
+
+    /* Scroll to Top Button */
+    .scroll-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 48px;
+      height: 48px;
+      background-color: var(--navy);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: all var(--transition-fast);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .scroll-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-to-top:hover {
+      background-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .scroll-to-top:active {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .scroll-to-top {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 42px;
+        height: 42px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1272,6 +1343,9 @@
 
   <!-- Mobile Overlay Menu -->
   <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Zamknij menu">
+      &times;
+    </button>
     <a href="#o-nas" class="mobile-menu-link">O nas</a>
     <a href="#uslugi" class="mobile-menu-link">Usługi</a>
     <a href="#oferta" class="mobile-menu-link">Oferta</a>
@@ -1748,8 +1822,32 @@
     </div>
   </footer>
 
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" id="scrollToTopBtn" aria-label="Przewiń do góry">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
   <!-- --- VANILLA JS LOGIC --- -->
   <script>
+    // --- Scroll to Top Button ---
+    const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        scrollToTopBtn.classList.add('visible');
+      } else {
+        scrollToTopBtn.classList.remove('visible');
+      }
+    });
+
+    scrollToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
     // --- Sticky Navbar Background & Shadow ---
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
@@ -1763,7 +1861,17 @@
     // --- Mobile Hamburger Menu Toggle ---
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuClose = document.getElementById('mobileMenuClose');
     const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+    const closeMobileMenu = () => {
+      mobileMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+      const spans = hamburger.querySelectorAll('span');
+      spans[0].style.transform = 'none';
+      spans[1].style.opacity = '1';
+      spans[2].style.transform = 'none';
+    };
 
     hamburger.addEventListener('click', () => {
       mobileMenu.classList.toggle('active');
@@ -1782,15 +1890,12 @@
       }
     });
 
+    if (mobileMenuClose) {
+      mobileMenuClose.addEventListener('click', closeMobileMenu);
+    }
+
     mobileMenuLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
-        hamburger.classList.remove('active');
-        const spans = hamburger.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-      });
+      link.addEventListener('click', closeMobileMenu);
     });
 
     // --- Scroll Animations via IntersectionObserver ---
