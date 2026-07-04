@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nieruchomości Ostoja — Grupa Invest</title>
+  <link rel="icon" type="image/jpeg" href="https://i.ibb.co/FkpVvK9c/218377316-3995571157222397-2516536627068863181-n.jpg">
+  
+  <!-- Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+  </style>
+
+  <style>
+    /* Reset & CSS variables */
+    :root {
+      --navy: #0c2744;
+      --navy-mid: #163a5f;
+      --navy-light: #1e4f80;
+      --gold: #dfc290;
+      --gold-dark: #c4a070;
+      --gold-light: #eddbb0;
+      --gold-ghost: rgba(223, 194, 144, 0.08);
+      --white: #ffffff;
+      --cream: #faf6ef;
+      --text-dark: #0c2744;
+      --text-body: #2a3a4a;
+      --text-muted: rgba(255, 255, 255, 0.55);
+      --text-muted-dark: rgba(255, 255, 255, 0.55);
+      --text-muted-light: #5a6a7a;
+      --transition-slow: 1s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      color: var(--text-body);
+      background-color: var(--cream);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Common Typography & Layout */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-fast);
+    }
+
+    button {
+      font-family: 'Jost', sans-serif;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: var(--transition-fast);
+    }
+
+    /* Background Textures */
+    .texture-navy {
+      background-color: var(--navy);
+      background-image: repeating-linear-gradient(135deg, rgba(223, 194, 144, 0.018) 0px, rgba(223, 194, 144, 0.018) 1px, transparent 1px, transparent 28px);
+    }
+
+    .texture-cream {
+      background-color: var(--cream);
+      background-image: repeating-linear-gradient(135deg, rgba(12, 39, 68, 0.015) 0px, rgba(12, 39, 68, 0.015) 1px, transparent 1px, transparent 28px);
+    }
+
+    /* Double Gold Rule */
+    .gold-rule {
+      width: 80px;
+      height: 7px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      margin: 2rem auto;
+    }
+
+    .gold-rule.left-aligned {
+      margin: 1.5rem 0;
+    }
+
+    /* Section Label Ornament Divider */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 4rem 0;
+    }
+
+    .section-divider .line {
+      width: 80px;
+      height: 7px;
+      border-top: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .section-divider .diamond {
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* Large "O" Watermark */
+    .watermark-container {
+      position: relative;
+    }
+
+    .watermark-o {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Accent Bars */
+    .accent-bar {
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    /* Section styling */
+    section {
+      position: relative;
+      padding: 6rem 1.5rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+    }
+
+    .btn-gold-fill {
+      background-color: var(--gold);
+      color: var(--navy);
+    }
+
+    .btn-gold-fill:hover {
+      background-color: var(--gold-dark);
+      color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold-outline {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold-outline:hover {
+      background-color: var(--gold-ghost);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Animation */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity var(--transition-slow), transform var(--transition-slow);
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* --- NAVBAR --- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(12, 39, 68, 0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(223, 194, 144, 0.35);
+      z-index: 1000;
+      transition: box-shadow var(--transition-fast);
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .nav-logo-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      object-fit: cover;
+    }
+
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .nav-brand-title {
+      font-size: 1.4rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .nav-brand-sub {
+      font-size: 0.65rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      font-size: 0.78rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.85);
+      position: relative;
+      padding: 0.4rem 0;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--gold);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    /* Mobile Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 24px;
+      height: 18px;
+      z-index: 1100;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--gold);
+      transition: var(--transition-fast);
+      transform-origin: left center;
+    }
+
+    /* Mobile Menu Overlay */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background-color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      transform: translateY(-100%);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 1050;
+    }
+
+    .mobile-menu.active {
+      transform: translateY(0);
+    }
+
+    .mobile-menu a {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 6.5rem;
+    }
+
+    .hero-section .watermark-o {
+      right: 5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 50vw;
+      color: rgba(223, 194, 144, 0.035);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-content {
+      max-width: 680px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-title-1 {
+      font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--white);
+      margin-top: 1rem;
+    }
+
+    .hero-title-2 {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-subtext {
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 1rem;
+      line-height: 1.95;
+      margin: 1.5rem 0 2rem;
+    }
+
+    .pillar-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pillar-badge {
+      border: 1px solid var(--gold);
+      background-color: transparent;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    /* Floating Side Cards */
+    .hero-side-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .floating-card {
+      background-color: var(--navy-mid);
+      border-top: 3px solid var(--gold);
+      padding: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform var(--transition-fast);
+    }
+
+    .floating-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .floating-card-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+
+    .floating-card-value {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--white);
+    }
+
+    /* --- O NAS SECTION --- */
+    .about-grid {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Right Column text contents */
+    .about-right-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-headline {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .about-body {
+      color: var(--text-body);
+      font-size: 1rem;
+      line-height: 2;
+    }
+
+    .about-features {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .feature-row {
+      border-left: 3px solid var(--gold);
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.4;
+    }
+
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .feature-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted-light);
+      margin-top: 0.2rem;
+    }
+
+    /* --- AKTUALNOŚCI / OFERTY --- */
+    .offers-section .watermark-o {
+      left: 5vw;
+      top: 10%;
+      font-size: 40vw;
+      color: rgba(223, 194, 144, 0.02);
+    }
+
+    .offers-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .offers-headline {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-style: italic;
+      color: var(--white);
+      margin-top: 0.5rem;
+    }
+
+    /* Featured Property Card */
+    .featured-property-card {
+      background-color: var(--navy-mid);
+      border-top: 4px solid var(--gold);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Carousel */
+    .carousel-container {
+      position: relative;
+      height: 480px;
+      width: 100%;
+      overflow: hidden;
+      background-color: #051425;
+    }
+
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .carousel-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(12, 39, 68, 0.8);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+      font-size: 1.2rem;
+    }
+
+    .carousel-arrow:hover {
+      background-color: var(--gold);
+      color: var(--navy);
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .carousel-arrow.prev {
+      left: 1.5rem;
+    }
+
+    .carousel-arrow.next {
+      right: 1.5rem;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.6rem;
+      z-index: 10;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.4);
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .carousel-dot.active {
+      background-color: var(--gold);
+      transform: scale(1.2);
+    }
+
+    .badge-exclusivity {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .badge-price {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background-color: rgba(12, 39, 68, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.4rem;
+      padding: 6px 14px;
+      z-index: 10;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Property Card Contents */
+    .property-content-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+
+    .property-left-details {
+      padding: 3rem;
+      border-right: 1px solid rgba(223, 194, 144, 0.15);
+    }
+
+    .property-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .property-location {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .property-rule {
+      border: 0;
+      height: 1px;
+      background-color: rgba(223, 194, 144, 0.15);
+      margin: 2rem 0;
+    }
+
+    /* Specs Grid */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .spec-box {
+      background-color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .spec-icon {
+      color: var(--gold);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .spec-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .spec-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .spec-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .property-description {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      line-height: 1.95;
+      margin-bottom: 2rem;
+    }
+
+    .property-highlight {
+      background-color: var(--gold-ghost);
+      border-left: 3px solid var(--gold);
+      padding: 1.2rem;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Property Right Inquiry Panel */
+    .property-right-inquiry {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .inquiry-panel-box {
+      border: 1px solid var(--gold);
+      background-color: var(--navy);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .inquiry-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .inquiry-price-block {
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .inquiry-price {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .inquiry-price-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .inquiry-badge-exclusive {
+      background-color: var(--gold);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-align: center;
+      padding: 0.3rem 0;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .inquiry-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .inquiry-ctas .btn {
+      width: 100%;
+    }
+
+    .agent-note {
+      font-size: 0.8rem;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .more-offers-container {
+      text-align: center;
+      margin-top: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .more-offers-text {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* --- SERVICES SECTION --- */
+    .services-header {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .services-headline {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 0.5rem;
+    }
+
+    .service-blocks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+    }
+
+    /* Magazine Editorial style Blocks */
+    .service-block {
+      display: flex;
+      border-top: 2px solid var(--gold);
+      box-shadow: 0 15px 45px rgba(12, 39, 68, 0.05);
+      background-color: var(--cream);
+      overflow: hidden;
+    }
+
+    .service-content-column {
+      width: 100%;
+      padding: 4rem;
+      position: relative;
+    }
+
+    .service-header-group {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+
+    .service-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .service-subtitle {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0.2rem 0 1.5rem;
+    }
+
+    .service-body {
+      color: var(--text-body);
+      font-size: 0.95rem;
+      line-height: 1.95;
+      margin-bottom: 2.5rem;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .service-tag {
+      background-color: var(--navy);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.3rem 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* --- CONTACT & HOURS --- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4rem;
+    }
+
+    .contact-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-col-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    /* Hours Table */
+    .hours-table {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(223, 194, 144, 0.15);
+    }
+
+    .hours-day {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .hours-time {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .hours-row.early-start {
+      border-left: 3px solid var(--gold);
+      padding-left: 0.8rem;
+    }
+
+    .hours-row.closed .hours-time {
+      color: rgba(255, 255, 255, 0.35);
+      font-style: italic;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .hours-note {
+      font-size: 0.75rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.4);
+      margin-top: 0.8rem;
+    }
+
+    /* Contact Details */
+    .contact-phone {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-phone:hover {
+      color: var(--gold-light);
+    }
+
+    .contact-location {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+    }
+
+    /* Summary Card Widget */
+    .summary-widget {
+      border: 1px solid var(--gold);
+      background-color: var(--navy-mid);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .summary-widget-header {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .summary-widget-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+
+    .summary-widget-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .summary-widget-specs {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .summary-widget-price {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.6rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .summary-widget-pill {
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      align-self: flex-start;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: #070f1a;
+      border-top: 1px solid var(--gold);
+      padding: 5rem 1.5rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      padding-bottom: 4rem;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .footer-logo-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--gold);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .footer-logo-sub {
+      font-size: 0.7rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .footer-ornament {
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-ornament span {
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    .footer-link-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 0.5px solid rgba(223, 194, 144, 0.15);
+      padding-top: 2rem;
+      text-align: center;
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.05em;
+    }
+
+    /* --- RESPONSIVE DESIGN --- */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .hero-side-cards {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+      .floating-card {
+        flex: 1;
+      }
+      .property-content-grid {
+        grid-template-columns: 1fr;
+      }
+      .property-left-details {
+        border-right: none;
+        border-bottom: 1px solid rgba(223, 194, 144, 0.15);
+      }
+      .service-block {
+        flex-direction: column;
+      }
+      .service-content-column {
+        padding: 3rem 2rem;
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.2rem 0;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .hero-section {
+        padding-top: 5.5rem;
+      }
+      .hero-side-cards {
+        flex-direction: column;
+      }
+      .carousel-container {
+        height: 300px;
+      }
+      .property-left-details, .property-right-inquiry {
+        padding: 2rem 1.5rem;
+      }
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+      }
+      .footer-ornament {
+        justify-content: center;
+      }
+      .footer-link-list {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- NAVBAR --- -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo-group">
+        <img class="nav-logo-img" src="https://i.ibb.co/FkpVvK9c/218377316-3995571157222397-2516536627068863181-n.jpg" alt="Logo Ostoja" referrerPolicy="no-referrer">
+        <div class="nav-brand-text">
+          <span class="nav-brand-title">OSTOJA</span>
+          <span class="nav-brand-sub">Grupa Invest</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#o-nas" class="nav-link">O nas</a>
+        <a href="#uslugi" class="nav-link">Usługi</a>
+        <a href="#oferta" class="nav-link">Oferta</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#o-nas" class="mobile-menu-link">O nas</a>
+    <a href="#uslugi" class="mobile-menu-link">Usługi</a>
+    <a href="#oferta" class="mobile-menu-link">Oferta</a>
+    <a href="#kontakt" class="mobile-menu-link">Kontakt</a>
+  </div>
+
+  <main>
+    <!-- --- HERO SECTION --- -->
+    <section class="hero-section texture-navy watermark-container" id="hero">
+      <div class="watermark-o">O</div>
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div class="hero-content animate-on-scroll">
+            <span class="hero-eyebrow">Nieruchomości · Transport · Inwestycje</span>
+            <div class="gold-rule left-aligned"></div>
+            <h1 class="hero-title-1">Bezpieczna przystań dla</h1>
+            <h1 class="hero-title-2">Twoich Inwestycji</h1>
+            <div class="gold-rule left-aligned"></div>
+            <p class="hero-subtext">
+              Ostoja Grupa Invest — kompleksowa obsługa nieruchomości, transportu i inwestycji na terenie całej Polski. Działamy z pasją, profesjonalizmem i pełnym zaangażowaniem.
+            </p>
+            <div class="pillar-badges">
+              <span class="pillar-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                Nieruchomości
+              </span>
+              <span class="pillar-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                Transport
+              </span>
+              <span class="pillar-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                Inwestycje
+              </span>
+            </div>
+            <div class="hero-ctas">
+              <a href="tel:602186123" class="btn btn-gold-fill">Zadzwoń: 602 186 123</a>
+              <a href="#oferta" class="btn btn-gold-outline">Zobacz ofertę</a>
+            </div>
+          </div>
+
+          <div class="hero-side-cards animate-on-scroll stagger-1">
+            <div class="floating-card">
+              <span class="floating-card-label">Godziny Pracy</span>
+              <span class="floating-card-value">Pn: 06:00–18:00 | Wt–Pt: 08:00–18:00</span>
+            </div>
+            <div class="floating-card">
+              <span class="floating-card-label">Obszar Działania</span>
+              <span class="floating-card-value">Cała Polska</span>
+            </div>
+            <div class="floating-card">
+              <span class="floating-card-label">Standard Współpracy</span>
+              <span class="floating-card-value">Wyłączne, wyselekcjonowane oferty</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- --- SECTION DIVIDER --- -->
+    <div class="section-divider texture-cream">
+      <div class="line"></div>
+      <div class="diamond">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- --- O NAS --- -->
+    <section class="texture-cream" id="o-nas">
+      <div class="container">
+        <div class="about-grid">
+
+          <div class="about-right-content animate-on-scroll">
+            <span class="section-label">◆ O Grupie</span>
+            <div class="accent-bar">
+              <h2 class="section-headline">Nieruchomości to nasza pasja. Inwestycje — nasza specjalność.</h2>
+            </div>
+            <p class="about-body">
+              Ostoja Grupa Invest to doświadczona i dynamicznie rozwijająca się firma, działająca z sukcesami w branży nieruchomości, usług transportowych i doradztwa inwestycyjnego na terenie całego kraju. Oferujemy kompleksową obsługę transakcji sprzedaży, zakupu i wynajmu nieruchomości — od malowniczych domów jednorodzinnych po zaawansowane obiekty komercyjne. Naszym Klientom gwarantujemy pełne bezpieczeństwo oraz merytoryczne wsparcie na każdym etapie współpracy.
+            </p>
+            <div class="about-features">
+              <div class="feature-row">
+                <span class="feature-title">Nieruchomości</span>
+                <span class="feature-desc">Sprzedaż, zakup i wynajem — kompleksowo i pod pełnym nadzorem prawnym.</span>
+              </div>
+              <div class="feature-row">
+                <span class="feature-title">Transport</span>
+                <span class="feature-desc">Profesjonalne, terminowe i bezpieczne usługi transportowe w całej Polsce.</span>
+              </div>
+              <div class="feature-row">
+                <span class="feature-title">Inwestycje</span>
+                <span class="feature-desc">Doradztwo biznesowe, analiza rynku oraz wsparcie w trafnym lokowaniu kapitału.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- --- SECTION DIVIDER --- -->
+    <div class="section-divider texture-navy">
+      <div class="line"></div>
+      <div class="diamond">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- --- AKTUALNOŚCI / OFERTY --- -->
+    <section class="texture-navy watermark-container" id="oferta">
+      <div class="watermark-o">O</div>
+      <div class="container">
+        
+        <div class="offers-header animate-on-scroll">
+          <span class="section-label">◆ Aktualna Oferta</span>
+          <h2 class="offers-headline">Oferta z wyłącznością</h2>
+        </div>
+
+        <!-- Featured Property Card -->
+        <div class="featured-property-card animate-on-scroll">
+          
+          <!-- Image Carousel -->
+          <div class="carousel-container" id="propertyCarousel">
+            <span class="badge-exclusivity">Wyłączność</span>
+            <span class="badge-price">399 999 zł</span>
+            
+            <div class="carousel-track" id="carouselTrack">
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/pj0zPwQX/546382908-1353874066748374-4295226043916437107-n.jpg" alt="Iskrzyczyn Bliźniak Front" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/kg5KBz0m/547029658-1353874010081713-8579707158764075479-n.jpg" alt="Iskrzyczyn Bliźniak Boczny" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/b5vNkdj1/548305160-1353874106748370-1348759728783340340-n.jpg" alt="Iskrzyczyn Widok z góry" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/rRz58tWR/548625372-1353874090081705-4050368158777675098-n.jpg" alt="Iskrzyczyn Teren otaczający" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/gLD01pHV/547986418-1353874060081708-15851468373181356-n.jpg" alt="Iskrzyczyn Detal elewacji" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/67qVBpv6/549132338-1353874016748379-8209422608487233975-n.jpg" alt="Iskrzyczyn Widok ogólny" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/C5rKPnMt/547662982-1353874080081706-1651147650670760976-n.jpg" alt="Iskrzyczyn Otoczenie" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+              <div class="carousel-slide">
+                <img class="carousel-image" src="https://i.ibb.co/6cXMZ8Rs/547249964-1353868406748940-737699339809156769-n.jpg" alt="Iskrzyczyn Działka" loading="lazy" referrerPolicy="no-referrer">
+              </div>
+            </div>
+
+            <button class="carousel-arrow prev" id="carouselPrev" aria-label="Poprzednie zdjęcie">⟵</button>
+            <button class="carousel-arrow next" id="carouselNext" aria-label="Następne zdjęcie">⟶</button>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+          </div>
+
+          <!-- Content Details Under Carousel -->
+          <div class="property-content-grid">
+            
+            <div class="property-left-details">
+              <h3 class="property-title">Pół bliźniaka — Iskrzyczyn</h3>
+              <p class="property-location">Iskrzyczyn · Powiat Cieszyński · Gmina Dębowiec · Woj. Śląskie</p>
+              
+              <hr class="property-rule">
+
+              <div class="specs-grid">
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Typ nieruchomości</span>
+                    <span class="spec-value">Pół bliźniaka</span>
+                  </div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Pow. całkowita</span>
+                    <span class="spec-value">110 m²</span>
+                  </div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Pow. działki</span>
+                    <span class="spec-value">5 453 m²</span>
+                  </div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Konstrukcja</span>
+                    <span class="spec-value">Murowany</span>
+                  </div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Rok budowy</span>
+                    <span class="spec-value">Lata 40-te</span>
+                  </div>
+                </div>
+                <div class="spec-box">
+                  <div class="spec-text">
+                    <span class="spec-label">Stan obiektu</span>
+                    <span class="spec-value">Do remontu</span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="property-rule">
+
+              <p class="property-description">
+                Budynek mieszkalny jednorodzinny (pół bliźniaka) wybudowany w latach 40-tych ubiegłego wieku. Obiekt jest murowany, parterowy z podpiwniczeniem, kryty klasyczną papą, o łącznej powierzchni użytkowej ok. 110 m². Dom posadowiony jest na wyjątkowo przestronnej, malowniczej i rzadko spotykanej działce o powierzchni aż 5 453 m². Całość wymaga przeprowadzenia generalnego remontu, co stwarza nieograniczone możliwości adaptacyjne dla przyszłego inwestora lub rodziny marzącej o własnym ustroniu.
+              </p>
+
+              <div class="property-highlight">
+                <strong>Wyjątkowa Lokalizacja:</strong> Iskrzyczyn w malowniczej Gminie Dębowiec (Powiat Cieszyński) to oaza spokoju, oferująca szybki i bezproblemowy dostęp do głównych szlaków komunikacyjnych, pozostając jednocześnie w otulinie czystej natury.
+              </div>
+            </div>
+
+            <div class="property-right-inquiry">
+              <div class="inquiry-panel-box">
+                <span class="inquiry-label">Zapytaj o Ofertę</span>
+                <hr class="property-rule" style="margin: 0.5rem 0;">
+                
+                <div class="inquiry-price-block">
+                  <div class="inquiry-price">399 999 zł</div>
+                  <div class="inquiry-price-sub">Cena ofertowa brutto</div>
+                </div>
+
+                <div class="inquiry-badge-exclusive">Oferta na wyłączność</div>
+                
+                <hr class="property-rule" style="margin: 0.5rem 0;">
+
+                <div class="inquiry-ctas">
+                  <a href="tel:602186123" class="btn btn-gold-fill">Zadzwoń: 602 186 123</a>
+                  <a href="mailto:przemekszcz7@gmail.com?subject=Zapytanie: Iskrzyczyn - pół bliźniaka" class="btn btn-gold-outline">Napisz o ofercie</a>
+                </div>
+
+                <p class="agent-note">Ostoja Grupa Invest — Gwarancja bezpieczeństwa transakcji</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="more-offers-container animate-on-scroll">
+          <p class="more-offers-text">Więcej ekskluzywnych ofert znajdziesz na naszym oficjalnym profilu Facebook</p>
+          <a href="https://www.facebook.com/ostojascigroup" target="_blank" rel="noopener noreferrer" class="btn btn-gold-outline">
+            Facebook — Nieruchomości Ostoja ⟶
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- --- SECTION DIVIDER --- -->
+    <div class="section-divider texture-cream">
+      <div class="line"></div>
+      <div class="diamond">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- --- USŁUGI --- -->
+    <section class="texture-cream" id="uslugi">
+      <div class="container">
+        
+        <div class="services-header animate-on-scroll">
+          <span class="section-label">◆ Nasze Usługi</span>
+          <h2 class="services-headline">Trzy filary Grupy Ostoja</h2>
+        </div>
+
+        <div class="service-blocks-container">
+          
+          <!-- Block 1 -->
+          <div class="service-block animate-on-scroll">
+            <div class="service-content-column">
+              <div class="service-header-group">
+                <span class="service-number">01</span>
+              </div>
+              <h3 class="service-title">Nieruchomości</h3>
+              <p class="service-subtitle">Sprzedaż · Zakup · Wynajem · Doradztwo</p>
+              <p class="service-body">
+                Oferujemy pełne wsparcie na dynamicznym rynku nieruchomości. Specjalizujemy się w sprzedaży, wyszukiwaniu oraz wynajmie domów, mieszkań, działek budowlanych i obiektów przemysłowych. Dbamy o każdy aspekt prawny i organizacyjny, gwarantując spokój i optymalizację kosztów każdej transakcji.
+              </p>
+              <div class="service-tags">
+                <span class="service-tag">Domy</span>
+                <span class="service-tag">Mieszkania</span>
+                <span class="service-tag">Działki</span>
+                <span class="service-tag">Komercyjne</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 2 -->
+          <div class="service-block animate-on-scroll">
+            <div class="service-content-column">
+              <div class="service-header-group">
+                <span class="service-number">02</span>
+              </div>
+              <h3 class="service-title">Transport</h3>
+              <p class="service-subtitle">Krajowy · Logistyka · Spedycja</p>
+              <p class="service-body">
+                Zapewniamy profesjonalne i terminowe usługi transportowe towarów na obszarze całego kraju. Nasz zespół dba o optymalny dobór tras, właściwe zabezpieczenie ładunków oraz rzetelną dokumentację. Bezpieczeństwo powierzonego mienia i czas dostawy są dla nas bezwzględnym priorytetem.
+              </p>
+              <div class="service-tags">
+                <span class="service-tag">Spedycja krajowa</span>
+                <span class="service-tag">Logistyka</span>
+                <span class="service-tag">Bezpieczeństwo</span>
+                <span class="service-tag">Cała Polska</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block 3 -->
+          <div class="service-block animate-on-scroll">
+            <div class="service-content-column">
+              <div class="service-header-group">
+                <span class="service-number">03</span>
+              </div>
+              <h3 class="service-title">Inwestycje</h3>
+              <p class="service-subtitle">Analizy · Konsulting · Budowa Portfela</p>
+              <p class="service-body">
+                Wspieramy inwestorów indywidualnych i instytucjonalnych w trafnym lokowaniu wolnych środków na rynku nieruchomości oraz w sektorze transportowo-logistycznym. Przygotowujemy rzetelne analizy opłacalności, identyfikujemy okazje rynkowe (off-market) i skutecznie pomagamy budować stabilne źródła przychodu.
+              </p>
+              <div class="service-tags">
+                <span class="service-tag">Wycena Ryzyka</span>
+                <span class="service-tag">Analizy Rynkowe</span>
+                <span class="service-tag">Off-market</span>
+                <span class="service-tag">Maksymalizacja Zysku</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- --- SECTION DIVIDER --- -->
+    <div class="section-divider texture-navy">
+      <div class="line"></div>
+      <div class="diamond">◆</div>
+      <div class="line"></div>
+    </div>
+
+    <!-- --- GODZINY I KONTAKT --- -->
+    <section class="texture-navy" id="kontakt">
+      <div class="container">
+        
+        <div class="offers-header animate-on-scroll">
+          <span class="section-label">◆ Kontakt i Godziny</span>
+          <h2 class="offers-headline">Jesteśmy do Twojej dyspozycji</h2>
+        </div>
+
+        <div class="contact-grid">
+          
+          <!-- Column 1: Hours -->
+          <div class="contact-col animate-on-scroll">
+            <span class="contact-col-title">Godziny Pracy</span>
+            <div class="hours-table">
+              <div class="hours-row early-start">
+                <span class="hours-day">Poniedziałek</span>
+                <span class="hours-time">06:00 – 18:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Wtorek</span>
+                <span class="hours-time">08:00 – 18:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Środa</span>
+                <span class="hours-time">08:00 – 18:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Czwartek</span>
+                <span class="hours-time">08:00 – 18:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Piątek</span>
+                <span class="hours-time">08:00 – 18:00</span>
+              </div>
+              <div class="hours-row">
+                <span class="hours-day">Sobota</span>
+                <span class="hours-time">08:00 – 17:00</span>
+              </div>
+              <div class="hours-row closed">
+                <span class="hours-day">Niedziela</span>
+                <span class="hours-time">Zamknięte</span>
+              </div>
+            </div>
+            <span class="hours-note">* Poniedziałek — wcześniejszy start od godziny 06:00 rano dla optymalnej logistyki.</span>
+          </div>
+
+          <!-- Column 2: Direct Contact -->
+          <div class="contact-col animate-on-scroll stagger-1">
+            <span class="contact-col-title">Dane Kontaktowe</span>
+            <a href="tel:602186123" class="contact-phone">602 186 123</a>
+            <div class="gold-rule left-aligned" style="width: 60px;"></div>
+            <p class="contact-location">
+              <strong>Zasięg działania:</strong> Cała Polska<br>
+              Obsługujemy zlecenia transportowe i transakcje nieruchomościowe na terenie całego kraju.
+            </p>
+            <a href="https://www.facebook.com/ostojascigroup" target="_blank" rel="noopener noreferrer" class="btn btn-gold-fill" style="align-self: flex-start; gap: 0.6rem;">
+              <!-- Simple inline Facebook Icon -->
+              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/></svg>
+              Nieruchomości Ostoja
+            </a>
+          </div>
+
+          <!-- Column 3: Summary Widget -->
+          <div class="contact-col animate-on-scroll stagger-2">
+            <span class="contact-col-title">Aktualna Oferta</span>
+            <div class="summary-widget">
+              <div class="summary-widget-header">
+                <span class="summary-widget-title">Iskrzyczyn — Pół bliźniaka</span>
+                <span class="summary-widget-sub">Powiat Cieszyński · Woj. Śląskie</span>
+              </div>
+              <div class="summary-widget-specs">
+                Powierzchnia: 110 m²<br>
+                Działka: 5 453 m² · Do remontu
+              </div>
+              <div class="summary-widget-price">399 999 zł</div>
+              <span class="summary-widget-pill">Wyłączność</span>
+              <a href="tel:602186123" class="btn btn-gold-fill" style="text-align: center; font-size: 0.75rem; padding: 0.6rem 1rem;">Zapytaj o ofertę</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- --- FOOTER --- -->
+  <footer>
+    <div class="footer-grid">
+      
+      <div class="footer-col">
+        <div class="footer-logo-title">OSTOJA</div>
+        <div class="footer-logo-sub">Grupa Invest</div>
+        <p style="color: rgba(255, 255, 255, 0.45); font-size: 0.8rem; font-weight: 300; line-height: 1.6;">
+          Bezpieczne inwestycje, profesjonalne doradztwo oraz stabilne zaplecze transportowe. Budujemy relacje oparte na zaufaniu i partnerskich warunkach.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-ornament">
+          <svg width="24" height="20" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2,14 16,2 30,14"/>
+            <polyline points="6,11 6,26 26,26 26,11"/>
+          </svg>
+          <span>602 186 123</span>
+        </div>
+        <p style="color: rgba(255,255,255,0.45); font-size: 0.8rem; font-weight: 300;">
+          Cała Polska<br>
+          <a href="https://www.facebook.com/ostojascigroup" target="_blank" rel="noopener noreferrer" style="color: var(--gold); margin-top: 0.5rem; display: inline-block;">Facebook Profil ⟶</a>
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gold);">Zakres Działania</span>
+        <div class="footer-link-list">
+          <span>Nieruchomości</span><span>·</span>
+          <span>Transport</span><span>·</span>
+          <span>Inwestycje</span><span>·</span>
+          <span>Oferty Wyłączne</span><span>·</span>
+          <span>Cała Polska</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Nieruchomości Ostoja Grupa Invest | Wszelkie prawa zastrzeżone | Cała Polska</p>
+    </div>
+  </footer>
+
+  <!-- --- VANILLA JS LOGIC --- -->
+  <script>
+    // --- Sticky Navbar Background & Shadow ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // --- Mobile Hamburger Menu Toggle ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuLinks = document.querySelectorAll('.mobile-menu-link');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      hamburger.classList.toggle('active');
+      
+      // Animate hamburger bars to 'X'
+      const spans = hamburger.querySelectorAll('span');
+      if (hamburger.classList.contains('active')) {
+        spans[0].style.transform = 'rotate(45deg) translate(4px, 4px)';
+        spans[1].style.opacity = '0';
+        spans[2].style.transform = 'rotate(-45deg) translate(4px, -4px)';
+      } else {
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      }
+    });
+
+    mobileMenuLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        hamburger.classList.remove('active');
+        const spans = hamburger.querySelectorAll('span');
+        spans[0].style.transform = 'none';
+        spans[1].style.opacity = '1';
+        spans[2].style.transform = 'none';
+      });
+    });
+
+    // --- Scroll Animations via IntersectionObserver ---
+    const observerOptions = {
+      threshold: 0.08,
+      rootMargin: '0px 0px -40px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Trigger animation once
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(element => {
+      observer.observe(element);
+    });
+
+    // --- PROPERTY IMAGE CAROUSEL LOGIC ---
+    const track = document.getElementById('carouselTrack');
+    const prevBtn = document.getElementById('propertyCarousel').querySelector('.carousel-arrow.prev');
+    const nextBtn = document.getElementById('propertyCarousel').querySelector('.carousel-arrow.next');
+    const dotsContainer = document.getElementById('carouselDots');
+    const slides = Array.from(track.children);
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let autoplayTimer = null;
+
+    // Create dot indicators
+    slides.forEach((_, idx) => {
+      const dot = document.createElement('button');
+      dot.className = `carousel-dot ${idx === 0 ? 'active' : ''}`;
+      dot.setAttribute('aria-label', `Zdjęcie ${idx + 1}`);
+      dot.addEventListener('click', () => {
+        goToSlide(idx);
+        resetAutoplay();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsContainer.children);
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentIndex);
+      });
+    }
+
+    function goToSlide(index) {
+      if (index < 0) {
+        currentIndex = totalSlides - 1;
+      } else if (index >= totalSlides) {
+        currentIndex = 0;
+      } else {
+        currentIndex = index;
+      }
+      updateCarousel();
+    }
+
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+
+    function prevSlide() {
+      goToSlide(currentIndex - 1);
+    }
+
+    // Controls listeners
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetAutoplay();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetAutoplay();
+    });
+
+    // Autoplay implementation
+    function startAutoplay() {
+      autoplayTimer = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+      }
+    }
+
+    function resetAutoplay() {
+      stopAutoplay();
+      startAutoplay();
+    }
+
+    // Pause on hover
+    const carouselContainer = document.getElementById('propertyCarousel');
+    carouselContainer.addEventListener('mouseenter', stopAutoplay);
+    carouselContainer.addEventListener('mouseleave', startAutoplay);
+
+    // Touch Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carouselContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    carouselContainer.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const threshold = 50;
+      if (touchStartX - touchEndX > threshold) {
+        // Swiped left -> next
+        nextSlide();
+        resetAutoplay();
+      } else if (touchEndX - touchStartX > threshold) {
+        // Swiped right -> prev
+        prevSlide();
+        resetAutoplay();
+      }
+    }
+
+    // Initialize Autoplay
+    startAutoplay();
+  </script>
+</body>
+</html>

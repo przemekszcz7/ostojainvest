@@ -1,0 +1,6 @@
+{
+  "name": "Nieruchomości Ostoja - Grupa Invest",
+  "description": "Grupa inwestycyjna oferująca usługi w zakresie nieruchomości, transportu i inwestycji na terenie całej Polski.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
